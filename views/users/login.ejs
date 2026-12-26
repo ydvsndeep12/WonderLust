@@ -1,23 +1,70 @@
 <% layout("/layouts/boilerplate") %>
 
-<br>
-    <div class="row mt-3">
-        <h1 class="col-6 offset-3">Login</h1>
-        <div class="col-6 offset-3">
-         <form action="/login" method="POST" class="needs-validation" novalidate>
+<div class="auth-page">
+  <div class="auth-container">
 
-                <div class="mb-3">
-                    <label for="username" id="username" class="form-label">Username:</label>
-                    <input name="username" placeholder="Enter username" type="text" class="
-                     form-control" required>
-                </div>
-                <div class="mb-3">
-                    <label for="password" id="password" class="form-label">Password:</label>
-                    <input name="password" placeholder="Enter password" type="text" class="
-                     form-control" required>
-                </div>
-         <button class="btn btn-success">login</button>
-         </form>
-
+    <!-- Left panel -->
+    <div class="auth-left" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=900&auto=format&fit=crop');">
+      <div class="auth-left-overlay"></div>
+      <div class="auth-left-content">
+        <div class="auth-logo">
+          <div class="auth-logo-icon"><i class="fa-solid fa-compass"></i></div>
+          <span class="auth-logo-text">Wander<span>Lust</span></span>
         </div>
+        <h2 class="auth-left-title">Welcome back, explorer!</h2>
+        <p class="auth-left-sub">Log in to discover and manage your favourite stays around the world.</p>
+        <div class="auth-left-features">
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> Browse thousands of listings</div>
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> Leave reviews & ratings</div>
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> Manage your own listings</div>
+        </div>
+      </div>
     </div>
+
+    <!-- Right form panel -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <h3 class="auth-form-title">Login</h3>
+        <p class="auth-form-sub">Enter your credentials to continue</p>
+
+        <form action="/login" method="POST" class="needs-validation" novalidate>
+          <div class="auth-field mb-3">
+            <label class="auth-label"><i class="fa-solid fa-user me-2"></i>Username</label>
+            <input name="username" type="text" class="auth-input" placeholder="Enter your username" required>
+            <div class="invalid-feedback">Please enter your username.</div>
+          </div>
+          <div class="auth-field mb-4">
+            <label class="auth-label"><i class="fa-solid fa-lock me-2"></i>Password</label>
+            <div class="auth-input-wrap">
+              <input name="password" type="password" class="auth-input" id="loginPassword" placeholder="Enter your password" required>
+              <button type="button" class="auth-eye" onclick="togglePassword('loginPassword', this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+          <button type="submit" class="auth-submit-btn">
+            <i class="fa-solid fa-right-to-bracket me-2"></i>Login
+          </button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="/signup">Sign up free</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  const icon = btn.querySelector('i');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+}
+</script>

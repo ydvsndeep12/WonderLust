@@ -1,11 +1,16 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row">
-
-<div class="alert alert-danger col-6 offset-3 " role="alert">
-<svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
-<p class=""alert-heading> <%= message %> </p>
-
-
-</div>
+<div class="error-page mt-5 mb-5 text-center">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="error-icon mb-3">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h2 class="error-title mb-2">Oops! Something went wrong</h2>
+      <p class="error-message text-muted mb-4"><%= message %></p>
+      <a href="/listings" class="btn btn-primary rounded-pill px-5">
+        <i class="fa-solid fa-house me-2"></i>Go Home
+      </a>
+    </div>
+  </div>
 </div>

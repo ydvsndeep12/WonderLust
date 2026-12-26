@@ -1,34 +1,78 @@
 <% layout("/layouts/boilerplate") %>
 
-<br>
-    <div class="row mt-3">
-        <h1 class="col-6 offset-3">Signup for Wanderlust</h1>
-        <div class="col-6 offset-3">
-         <form action="/signup" method="POST" class="needs-validation" novalidate>
+<div class="auth-page">
+  <div class="auth-container">
 
-                <div class="mb-3">
-                    <label for="username" id="username" class="form-label">Username:</label>
-                    <input name="username" placeholder="Enter username" type="text" class="
-                     form-control" required>
-                    <div class="valid-feedback">looks good!</div>
-                    <div class="invalid-feedback">Please enter username!</div>
-                </div>
-                 <div class="mb-3">
-                    <label for="email" id="email" class="form-label">Email:</label>
-                    <input name="email" placeholder="Enter email" type="text" class="
-                     form-control" required>
-                    <div class="valid-feedback">looks good!</div>
-                    <div class="invalid-feedback">Please enter email!</div>
-                </div>
-                <div class="mb-3">
-                    <label for="password" id="password" class="form-label">Password:</label>
-                    <input name="password" placeholder="Enter password" type="text" class="
-                     form-control" required>
-                    <div class="valid-feedback">looks good!</div>
-                    <div class="invalid-feedback">Please enter password!</div>
-                </div>
-         <button class="btn btn-success">Signup</button>
-         </form>
-
+    <!-- Left panel -->
+    <div class="auth-left" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&auto=format&fit=crop');">
+      <div class="auth-left-overlay"></div>
+      <div class="auth-left-content">
+        <div class="auth-logo">
+          <div class="auth-logo-icon"><i class="fa-solid fa-compass"></i></div>
+          <span class="auth-logo-text">Wander<span>Lust</span></span>
         </div>
+        <h2 class="auth-left-title">Start your journey today!</h2>
+        <p class="auth-left-sub">Join thousands of travellers discovering unique stays around the world.</p>
+        <div class="auth-left-features">
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> Free to join, always</div>
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> List your own property</div>
+          <div class="auth-feature"><i class="fa-solid fa-check-circle"></i> Connect with travellers</div>
+        </div>
+      </div>
     </div>
+
+    <!-- Right form panel -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <h3 class="auth-form-title">Create Account</h3>
+        <p class="auth-form-sub">Fill in the details below to get started</p>
+
+        <form action="/signup" method="POST" class="needs-validation" novalidate>
+          <div class="auth-field mb-3">
+            <label class="auth-label"><i class="fa-solid fa-user me-2"></i>Username</label>
+            <input name="username" type="text" class="auth-input" placeholder="Choose a username" required>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a username.</div>
+          </div>
+          <div class="auth-field mb-3">
+            <label class="auth-label"><i class="fa-solid fa-envelope me-2"></i>Email</label>
+            <input name="email" type="email" class="auth-input" placeholder="Enter your email" required>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="auth-field mb-4">
+            <label class="auth-label"><i class="fa-solid fa-lock me-2"></i>Password</label>
+            <div class="auth-input-wrap">
+              <input name="password" type="password" class="auth-input" id="signupPassword" placeholder="Create a password" required>
+              <button type="button" class="auth-eye" onclick="togglePassword('signupPassword', this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a password.</div>
+          </div>
+          <button type="submit" class="auth-submit-btn">
+            <i class="fa-solid fa-user-plus me-2"></i>Create Account
+          </button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="/login">Login</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  const icon = btn.querySelector('i');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+}
+</script>

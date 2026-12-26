@@ -1,57 +1,61 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row mt-3">
-    <div class="col-8 offset-2">
 
-  
-    <h3>Edit your Listing</h3>
-    <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
-        <div class="mb-3">
-            <label for="title" class="form-label">Title</label>
-            <input name="listing[title]" value="<%=listing.title%>" type="text" class="form-control"required>
-            <div class="valid-feedback">Title looks good!</div>
+<div class="form-page mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+      <div class="form-card">
+        <div class="form-card-header">
+          <i class="fa-solid fa-pen-to-square me-2"></i>Edit Listing
         </div>
-        
-        <div class="mb-3">
-            <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]" class="form-control"required ><%=listing.description%></textarea>
-            <div class="invalid-feedback">Please enter a short description</div>
-        </div>
-        <div class="mb-3">
-           Original Listing Image <br>
-        <img src="<%= originalImageUrl %>&w=600&h=400&fit=crop" 
-    
-         class="w-full max-w-sm h-64 object-cover rounded-lg">
+        <div class="form-card-body">
+          <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
 
-
-        <div class="mb-3">
-            <label for="image" class="form-label">Upload New Image</label>
-                <input name="listing[image]" value="<%=listing.image%>"  type="file" class="form-control">
-        </div>
-        
-        <div class="row">
-            <div class="mb-3 col-md-4">
-                <label for="price" class="form-label">Price</label>
-                <input name="listing[price]" value="<%=listing.price%>"  type="number" class="form-control"required>
-                <div class="invalid-feedback">Price should be valid</div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Title</label>
+              <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+              <div class="invalid-feedback">Please enter a title.</div>
             </div>
-            
-            <div class="mb-3 col-md-8">
-                <label for="country" class="form-label">Country</label>
-                <input name="listing[country]" value="<%=listing.country%>"  type="text" class="form-control"required>
-                <div class="invalid-feedback">Country name should be valid</div>
-            </div>
-        </div>
-        
-        
-        <div class="mb-3">
-            <label for="Location" class="form-label">Location</label>
-            <input name="listing[location]" value="<%=listing.location%>"  type="text" class="form-control"required>
-            <div class="invalid-feedback">Location name should be valid</div>
-        </div>
-        
-        
-        <button class="btn btn-dark edit-btn mt-3">Edit</button>
-    </form>
 
-</div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea name="listing[description]" class="form-control" rows="4" required><%= listing.description %></textarea>
+              <div class="invalid-feedback">Please enter a description.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Current Image</label>
+              <div class="current-img-wrap mb-2">
+                <img src="<%= originalImageUrl %>&w=600&h=300&fit=crop" class="current-img" alt="Current listing image">
+              </div>
+              <label class="form-label fw-semibold">Upload New Image</label>
+              <input name="listing[image]" type="file" class="form-control" accept="image/*">
+            </div>
+
+            <div class="row">
+              <div class="mb-3 col-md-5">
+                <label class="form-label fw-semibold">Price per Night (&#8377;)</label>
+                <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+                <div class="invalid-feedback">Please enter a valid price.</div>
+              </div>
+              <div class="mb-3 col-md-7">
+                <label class="form-label fw-semibold">Country</label>
+                <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+                <div class="invalid-feedback">Please enter a country.</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Location</label>
+              <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required>
+              <div class="invalid-feedback">Please enter a location.</div>
+            </div>
+
+            <button class="btn btn-primary w-100 rounded-pill py-2">
+              <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

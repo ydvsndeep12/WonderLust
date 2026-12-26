@@ -1,14 +1,82 @@
-<footer>
-    <div class="f-info">
-        <div class="f-info-socials">
-          <i class="fa-brands fa-facebook-f"></i>
-        <i class="fa-brands fa-square-instagram"></i>
-        <i class="fa-brands fa-linkedin-in"></i>
+<footer class="wl-footer mt-auto">
+
+  <!-- Top wave -->
+  <div class="footer-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#1a1a2e"/>
+    </svg>
+  </div>
+
+  <div class="footer-body">
+    <div class="container-fluid px-4" style="max-width:1200px;margin:0 auto;">
+      <div class="row g-4 py-4">
+
+        <!-- Brand col -->
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand-block">
+            <a href="/" class="footer-logo d-flex align-items-center gap-2 mb-3">
+              <div class="footer-logo-icon"><i class="fa-solid fa-compass"></i></div>
+              <span class="footer-logo-text">Wander<span class="footer-logo-accent">Lust</span></span>
+            </a>
+            <p class="footer-tagline">Discover extraordinary places to stay around the world. Your next adventure starts here.</p>
+            <div class="footer-socials mt-3">
+              <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
         </div>
-        <div class="f-info-brand">&copy;WanderLust Private Limited</div>
-        <div class="f-info-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
+
+        <!-- Explore col -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-heading">Explore</h6>
+          <ul class="footer-links-list">
+            <li><a href="/listings"><i class="fa-solid fa-chevron-right me-1"></i>All Listings</a></li>
+            <li><a href="/listings/new"><i class="fa-solid fa-chevron-right me-1"></i>Add Listing</a></li>
+            <li><a href="/"><i class="fa-solid fa-chevron-right me-1"></i>Home</a></li>
+          </ul>
         </div>
+
+        <!-- Company col -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-heading">Company</h6>
+          <ul class="footer-links-list">
+            <li><a href="#"><i class="fa-solid fa-chevron-right me-1"></i>About Us</a></li>
+            <li><a href="/privacy"><i class="fa-solid fa-chevron-right me-1"></i>Privacy</a></li>
+            <li><a href="/terms"><i class="fa-solid fa-chevron-right me-1"></i>Terms</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter col -->
+        <div class="col-lg-4 col-md-6">
+          <h6 class="footer-heading">Stay in the loop</h6>
+          <p class="footer-newsletter-text">Get travel inspiration and deals straight to your inbox.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Enter your email" class="footer-email-input">
+            <button class="footer-subscribe-btn">Subscribe</button>
+          </div>
+        </div>
+
+      </div>
     </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="container-fluid px-4" style="max-width:1200px;margin:0 auto;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+        <span class="footer-copy">&copy; <%= new Date().getFullYear() %> WanderLust Pvt. Ltd. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="/privacy">Privacy Policy</a>
+          <span class="footer-sep">|</span>
+          <a href="/terms">Terms of Service</a>
+          <span class="footer-sep">|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </footer>

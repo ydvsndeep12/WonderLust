@@ -1,23 +1,193 @@
 <% layout("/layouts/boilerplate") %>
-    <h3> all Listings</h3>
 
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+<!-- ===== HERO SECTION ===== -->
+<div class="hero-section">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&auto=format&fit=crop&q=80" alt="Travel" class="hero-bg-img" id="heroBg">
+  </div>
+  <div class="hero-overlay"></div>
 
-        <% for (let listing of allListings) { %>
-            <a href="/listings/<%= listing._id %>" class="listing-link">
-                <div class="card col listing-card" >
-                    <img src="<%=listing.image.url  %>" class="card-img-top" alt="listing_image" style="height:20rem">
-                    <div class="card-img-overlay"></div>
-                    <div class="card-body">
-                        <b>
-                            <p class="card-text">
-                                <%= listing.title %>
-                        </b>
-                        <br>
-                        &#8377; <%= listing.price.toLocaleString("en-IN") %>/night
-                            </p>
-                    </div>
-                </div>
-                </a>
-                <% } %>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-fire me-2"></i>Trusted by 10,000+ travellers</div>
+    <h1 class="hero-title">
+      Find Your Perfect<br>
+      <span class="hero-title-highlight">Home Away</span> From Home
+    </h1>
+    <p class="hero-subtitle">Discover handpicked stays, hidden gems and unforgettable experiences across the globe.</p>
+
+    <!-- Search bar -->
+    <div class="hero-search">
+      <div class="hero-search-field">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" placeholder="Where do you want to go?" id="heroSearch">
+      </div>
+      <a href="/listings" class="hero-search-btn">
+        <i class="fa-solid fa-magnifying-glass me-2"></i>Explore
+      </a>
     </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num">500+</span><span class="stat-label">Listings</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">50+</span><span class="stat-label">Countries</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">10K+</span><span class="stat-label">Happy Guests</span></div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+  </div>
+</div>
+
+<!-- ===== TRENDING DESTINATIONS ===== -->
+<section class="trending-section">
+  <div class="section-header">
+    <div class="section-tag"><i class="fa-solid fa-fire me-1"></i>Trending Now</div>
+    <h2 class="section-title">Popular Destinations</h2>
+    <p class="section-sub">Most searched places by our travellers this season</p>
+  </div>
+
+  <div class="trending-grid">
+    <a href="/listings" class="trend-card trend-card-large">
+      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&auto=format&fit=crop&q=80" alt="Goa">
+      <div class="trend-overlay"></div>
+      <div class="trend-info">
+        <span class="trend-tag">Beach</span>
+        <h3 class="trend-name">Goa, India</h3>
+        <p class="trend-meta"><i class="fa-solid fa-star me-1"></i>4.9 · 120+ stays</p>
+      </div>
+    </a>
+
+    <a href="/listings" class="trend-card">
+      <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&auto=format&fit=crop&q=80" alt="Paris">
+      <div class="trend-overlay"></div>
+      <div class="trend-info">
+        <span class="trend-tag">City</span>
+        <h3 class="trend-name">Paris, France</h3>
+        <p class="trend-meta"><i class="fa-solid fa-star me-1"></i>4.8 · 95+ stays</p>
+      </div>
+    </a>
+
+    <a href="/listings" class="trend-card">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format&fit=crop&q=80" alt="Bali">
+      <div class="trend-overlay"></div>
+      <div class="trend-info">
+        <span class="trend-tag">Island</span>
+        <h3 class="trend-name">Bali, Indonesia</h3>
+        <p class="trend-meta"><i class="fa-solid fa-star me-1"></i>4.9 · 200+ stays</p>
+      </div>
+    </a>
+
+    <a href="/listings" class="trend-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop&q=80" alt="Switzerland">
+      <div class="trend-overlay"></div>
+      <div class="trend-info">
+        <span class="trend-tag">Mountains</span>
+        <h3 class="trend-name">Swiss Alps</h3>
+        <p class="trend-meta"><i class="fa-solid fa-star me-1"></i>5.0 · 60+ stays</p>
+      </div>
+    </a>
+
+    <a href="/listings" class="trend-card">
+      <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&auto=format&fit=crop&q=80" alt="Rome">
+      <div class="trend-overlay"></div>
+      <div class="trend-info">
+        <span class="trend-tag">Heritage</span>
+        <h3 class="trend-name">Rome, Italy</h3>
+        <p class="trend-meta"><i class="fa-solid fa-star me-1"></i>4.7 · 80+ stays</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE CATEGORIES ===== -->
+<section class="categories-section">
+  <div class="section-header">
+    <div class="section-tag"><i class="fa-solid fa-compass me-1"></i>Explore by Type</div>
+    <h2 class="section-title">What's Your Vibe?</h2>
+  </div>
+  <div class="categories-row">
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-umbrella-beach"></i>Beach</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-mountain-sun"></i>Mountains</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-city"></i>City</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-tree"></i>Nature</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-landmark"></i>Heritage</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-water"></i>Lakeside</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-snowflake"></i>Winter</a>
+    <a href="/listings" class="cat-pill"><i class="fa-solid fa-campground"></i>Camping</a>
+  </div>
+</section>
+
+<!-- ===== ALL LISTINGS ===== -->
+<section class="listings-section">
+  <div class="listings-section-header">
+    <div>
+      <div class="section-tag"><i class="fa-solid fa-list me-1"></i>All Stays</div>
+      <h2 class="section-title">Browse All Listings</h2>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span class="listings-count-badge"><%= allListings.length %> places</span>
+      <a href="/listings/new" class="btn-add-listing">
+        <i class="fa-solid fa-plus me-1"></i>Add Listing
+      </a>
+    </div>
+  </div>
+
+  <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-1 g-4 mb-5">
+    <% for (let listing of allListings) { %>
+      <div class="col">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <div class="listing-card card h-100">
+            <div class="listing-img-wrap">
+              <img src="<%= listing.image.url %>" class="card-img-top listing-img" alt="<%= listing.title %>">
+              <div class="listing-overlay">
+                <span class="view-btn">View Details</span>
+              </div>
+              <span class="listing-price-badge">&#8377;<%= listing.price.toLocaleString("en-IN") %>/night</span>
+            </div>
+            <div class="card-body px-2 pt-2 pb-2">
+              <h6 class="listing-title mb-1"><%= listing.title %></h6>
+              <p class="listing-location text-muted small mb-0">
+                <i class="fa-solid fa-location-dot me-1"></i><%= listing.location %>, <%= listing.country %>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- ===== WHY US SECTION ===== -->
+<section class="why-section">
+  <div class="section-header">
+    <div class="section-tag"><i class="fa-solid fa-shield-halved me-1"></i>Why WanderLust</div>
+    <h2 class="section-title">Travel with Confidence</h2>
+  </div>
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h5 class="why-title">Verified Listings</h5>
+        <p class="why-text">Every property is reviewed and verified by our team for quality and accuracy.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+        <h5 class="why-title">24/7 Support</h5>
+        <p class="why-text">Our support team is always available to help you before, during and after your stay.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+        <h5 class="why-title">Best Price Guarantee</h5>
+        <p class="why-text">Find a lower price elsewhere? We'll match it — no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
