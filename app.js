@@ -16,7 +16,7 @@ const listingRouter=require('./routes/listing.js');
 const session=require('express-session');
 const { cookie } = require("express/lib/response.js");
 const flash=require("connect-flash");
-const MONGO_url="mongodb://127.0.0.1:27017/wanderlust";
+const MONGO_url = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 const passport=require("passport");
 const LocalStrategy=require("passport-local")
@@ -45,7 +45,7 @@ async function main(){
 }
 
 const sessionOptions={
-    secret:"superSecret",
+    secret: process.env.SECRET || "superSecret",
     resave:false,
     saveUninitialized:true,
     cookie:{
@@ -98,6 +98,7 @@ app.use((err, req, res, next) => {
     //res.status(statusCode).send(message);
 });
 
-app.listen(8080,()=>{
-    console.log("server is listening to port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT,()=>{
+    console.log(`server is listening to port ${PORT}`);
 });
